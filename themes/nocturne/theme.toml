@@ -1,0 +1,23 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name = "Nocturne"
+description = "The countryside at night, painted smooth and still, where one impossible thing happens as calmly as an ordinary fact: a river leaves the house by the door, it snows inside a greenhouse. Surrealist, original artwork."
+author = "billisdead"
+version = "1.0.0"
+license = "GPL-3.0-or-later"
+format = 1
+palette = "nocturne"
+preview = "preview.webp"
+login_wallpaper = "wall_river-door.webp"  # shown on the Noctalia Greeter login screen
+publish_prompts = false  # the prompts name a painter whose name is not published (see wallpapers/SOURCES.md)
+
+# Labels for the app's show/hide switches.
+[widget_groups]
+"Clock" = ["nc-clock"]
+"Museum label" = ["nc-label"]
+
+[locale.fr]
+description = "La campagne la nuit, peinte lisse et immobile, où une chose impossible arrive aussi calmement qu'un fait ordinaire : une rivière sort de la maison par la porte, il neige dans une serre. Surréaliste, créations originales."
+
+[locale.fr.widget_groups]
+"Clock" = "Horloge"
+"Museum label" = "Cartel de musée"

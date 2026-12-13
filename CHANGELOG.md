@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/):
 MAJOR breaks a theme package or the app's files, MINOR adds themes or features, PATCH fixes.
 
+## [Unreleased]
+
+- New theme **Nocturne**: six surrealist night paintings of the countryside (a river leaving a house by the door,
+  a made bed in the forest, a parquet sea, a house rooted in its hill, a boat moored in waving wheat, snow inside a
+  greenhouse), a serif clock in the sky and a museum label in the calm corner. Dark and light palettes.
+- `tools/promote_wallpaper.py`: `publish_prompts = false` in theme.toml keeps the prompts out of SOURCES.md.
+
 ## [0.1.6] - 2026-12-13
 
 - Dark, light and auto modes now reach the bar and panels: the shipped themes no longer pin `shell_mode`, so it
