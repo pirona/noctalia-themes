@@ -92,6 +92,9 @@ dossier depuis la fenêtre de résultat (il est dans `~/.local/share/noctalia-th
 dessus, `mOnPrimary`, et pareil pour Secondary, Tertiary, Error, Surface, SurfaceVariant, Hover), plus `mOutline`,
 `mShadow` et un bloc `terminal` (texte, fond, curseur, les 16 couleurs ANSI). Les couleurs sont au format strict
 `#RRGGBB`.
+Remplis les deux : `mode` dans `noctalia.toml` choisit seulement celui affiché par défaut, et le mode du thème choisi
+dans les réglages de Noctalia (sombre, clair ou auto) passe devant. N'écris pas `shell_mode`, sinon la barre reste
+dans un seul mode quel que soit le choix.
 
 L'appli vérifie que chaque couleur et le texte posé dessus atteignent un **contraste de 4,5:1** (le niveau WCAG pour
 un texte normal), car Noctalia ne prévient pas quand une barre est illisible : il la dessine, c'est tout. Une paire

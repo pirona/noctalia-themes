@@ -2,7 +2,7 @@
 name = "Kunstruk"
 description = "Bauhaus in black and red: point, line and plane on ink-black plates, a giant typographic clock set in Jost, the bar lying on the bottom edge, a square dock above. Abstract, typographic, original artwork."
 author = "billisdead"
-version = "1.0.1"
+version = "1.0.2"
 license = "GPL-3.0-or-later"
 format = 1
 palette = "kunstruk"

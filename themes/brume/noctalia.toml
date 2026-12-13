@@ -4,8 +4,7 @@
 [theme]
 source = "custom"
 custom_palette = "brume"
-mode = "light"
-shell_mode = "light"  # pale surfaces, like paper in fog
+mode = "light"  # default only: a mode chosen in Noctalia's settings wins, and the shell follows it
 
 # Thin, flat, edge to edge at the top: the bar is a line, not an object.
 [bar.default]

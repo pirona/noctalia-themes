@@ -2,7 +2,7 @@
 name = "Kunstruk Papier"
 description = "Kunstruk on old yellowed paper: point, line and plane in ink and red, a giant typographic clock set in Jost, a flat bar below and a round dock above. Abstract, typographic, original artwork."
 author = "billisdead"
-version = "1.0.0"
+version = "1.0.1"
 license = "GPL-3.0-or-later"
 format = 1
 palette = "kunstruk-papier"

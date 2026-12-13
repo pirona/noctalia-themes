@@ -106,7 +106,7 @@ def overrides(fragment, opts, greeter=False, login=False):
         out["wallpaper"] = wall
     mode = mode_override(fragment, opts)
     if mode:
-        out["theme"] = {"mode": mode, "shell_mode": mode}
+        out["theme"] = {"mode": mode}  # shell_mode left to "follow": the shell tracks it
 
     dw = fragment.get("desktop_widgets", {})
     widgets, settings = dw.get("widget", {}), {}

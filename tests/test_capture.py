@@ -39,6 +39,7 @@ shutil.copy(ROOT / "themes" / "brume" / "palette.json", PALETTES / "night.json")
 source = "custom"
 custom_palette = "night"
 mode = "dark"
+shell_mode = "dark"
 [desktop_widgets]
 enabled = true
 widget_order = ["cat", "player", "spy"]
