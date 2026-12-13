@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/):
 MAJOR breaks a theme package or the app's files, MINOR adds themes or features, PATCH fixes.
 
-## [Unreleased]
+## [0.2.1] - 2026-12-13
 
 - Login screen: the greeter sync could be silently lost and leave the previous theme's login screen (seen with
   Nocturne showing Vaporwave). pkexec refuses to run once its parent process has exited, which happened when the
