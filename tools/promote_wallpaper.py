@@ -10,6 +10,7 @@ A comic-panel frame drawn by the model (light margin + border line) is trimmed o
 A theme with `ink = "black-and-white"` in theme.toml gets its wallpapers thresholded to pure ink and paper;
 `ink = "grain"` turns them grey with a fixed film grain, `ink = "pixel"` into fine grey pixel art (2 px pixels,
 ordered dither, 6 greys). `--ink <mode>` overrides the theme's for one promotion (e.g. a pixel variant of a wallpaper).
+`publish_prompts = false` in theme.toml keeps the prompts out of SOURCES.md.
 """
 import json
 import os
@@ -133,7 +134,8 @@ def promote(src, name, theme="vaporwave", ink=None):
     im = im.resize((round(w * scale), round(h * scale)), Image.LANCZOS)
     left, top = (im.width - tw) // 2, (im.height - th) // 2
     im = im.crop((left, top, left + tw, top + th))
-    ink = ink or tomllib.loads((ROOT / "themes" / theme / "theme.toml").read_text()).get("ink")
+    meta_theme = tomllib.loads((ROOT / "themes" / theme / "theme.toml").read_text())
+    ink = ink or meta_theme.get("ink")
     if ink == "black-and-white":
         im = black_and_white(im)
     elif ink == "grain":
@@ -152,8 +154,9 @@ def promote(src, name, theme="vaporwave", ink=None):
         "euler + Flux2Scheduler, FluxGuidance 2.0), then cropped to 1920×1080 and converted to WebP.\n")
     text = re.sub(rf"\n## wall_{name}\.webp\n.*?(?=\n## |\Z)", "", text, flags=re.S)  # replace on re-run
     text += (f"\n## wall_{name}.webp\n\n- seed: `{meta['seed']}` — steps: {meta['steps']} — generated size: "
-             f"{meta['size']} — ComfyUI {meta['comfyui']}\n- source render: `{src.name}`\n\n"
-             f"> {meta['prompt']}\n")
+             f"{meta['size']} — ComfyUI {meta['comfyui']}\n- source render: `{src.name}`\n")
+    # publish_prompts = false: the prompt names an artist whose name must not be published
+    text += f"\n> {meta['prompt']}\n" if meta_theme.get("publish_prompts", True) else "- prompt: not published\n"
     sources.write_text(text)
 
     user_dir.mkdir(parents=True, exist_ok=True)

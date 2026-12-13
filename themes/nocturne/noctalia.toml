@@ -1,0 +1,52 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Noctalia config fragment, installed as ~/.config/noctalia/zz-theme.toml.
+# The THEME_DIR and OUTPUT placeholders, between @ signs, are filled in at install. Coordinates are logical (designed on 1536x864).
+
+[theme]
+source = "custom"
+custom_palette = "nocturne"
+mode = "dark"  # default only: a mode chosen in Noctalia's settings wins, and the shell follows it
+
+[wallpaper]
+transition = ["fade"]  # a slow fade, like the eye getting used to the dark
+transition_duration = 2600
+edge_smoothness = 0.3
+
+[desktop_widgets]
+enabled = true
+widget_order = ["nc-clock", "nc-label"]
+
+# Top right, in the night sky that every painting leaves free: the hour, quiet and upright.
+[desktop_widgets.widget.nc-clock]
+type = "clock"
+output = "@OUTPUT@"
+cx = 1290.0
+cy = 120.0
+box_width = 380.0
+box_height = 130.0
+rotation = 0.0
+
+[desktop_widgets.widget.nc-clock.settings]
+clock_style = "digital"
+format = "{:%H:%M}"
+font_family = "Noto Serif"
+color = "on_surface"
+shadow = true
+background = false
+
+# Bottom right, in the calm corner of each painting: a museum label, deadpan, as if the desktop hung on a wall.
+[desktop_widgets.widget.nc-label]
+type = "label"
+output = "@OUTPUT@"
+cx = 1370.0
+cy = 730.0
+box_width = 250.0
+box_height = 64.0
+rotation = 0.0
+
+[desktop_widgets.widget.nc-label.settings]
+title = "Nocturne"
+description = "Oil on canvas"
+color = "on_surface"
+shadow = false
+background = true
