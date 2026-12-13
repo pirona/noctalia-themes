@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/):
 MAJOR breaks a theme package or the app's files, MINOR adds themes or features, PATCH fixes.
 
-## [Unreleased]
+## [0.2.0] - 2026-12-13
 
 - New theme **Nocturne**: six surrealist night paintings of the countryside (a river leaving a house by the door,
   a made bed in the forest, a parquet sea, a house rooted in its hill, a boat moored in waving wheat, snow inside a
