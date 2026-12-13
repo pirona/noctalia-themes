@@ -100,6 +100,11 @@ Start “Noctalia Themes” from the launcher, run `noctalia-themes`, or `python
 
 A preference left on “like the theme” writes nothing. Invalid values in the preferences file fall back to defaults.
 
+**Dark, light or auto.** Every shipped theme has a dark and a light palette. Its `mode` is only a default: the
+Theme Mode you pick in Noctalia's settings is saved in `~/.local/state/noctalia/settings.toml`, which Noctalia loads
+last, so it wins over the theme. Themes leave `shell_mode` to its default (`follow`): the bar, panels and apps switch
+together.
+
 **Login screen.** With [Noctalia Greeter](https://github.com/noctalia-dev/noctalia-greeter) installed, the app sets
 `[shell.greeter_sync] auto_sync = true` while a theme is active, so Noctalia copies the wallpaper, colors, mode and
 shell font to the login screen on every change. When a theme leaves, the app runs one `noctalia msg greeter-sync`
@@ -290,7 +295,8 @@ GitHub only, and the next mirror sync pushes it again.
 ## Noctalia pitfalls
 
 - Desktop widget `rotation` is in **radians** (the documentation does not say).
-- `theme.shell_mode = "auto"` keeps the bar light even with `mode = "dark"`.
+- `theme.shell_mode` set to `dark` or `light` pins the bar and panels: they ignore the Theme Mode, auto included.
+  `follow` (the default) keeps them in step; `auto` follows the time of day on its own.
 - `theme.pure_black_dark = true` replaces the palette's dark surfaces with black.
 - GIF wallpapers: only the first frame is shown (5.3.0).
 - Desktop widgets have a background by default: `background = false` for bare text.

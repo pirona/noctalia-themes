@@ -87,6 +87,8 @@ before editing: the library is the app's, and an import replaces it.
 `palette.json` holds two modes, `dark` and `light`. Each has 16 color roles (`mPrimary` and the text drawn on it,
 `mOnPrimary`, and so on for Secondary, Tertiary, Error, Surface, SurfaceVariant, Hover), plus `mOutline`, `mShadow`
 and a `terminal` block (foreground, background, cursor, the 16 ANSI colors). Colors are strict `#RRGGBB`.
+Fill in both: `mode` in `noctalia.toml` only picks the one shown by default, and the Theme Mode chosen in Noctalia's
+settings (dark, light or auto) wins over it. Leave `shell_mode` out, or the bar stays in one mode whatever is chosen.
 
 The app checks that each color and the text drawn on it reach a **contrast of 4.5:1** (the WCAG level for normal
 text), because Noctalia does not warn about unreadable bars: it just draws them. A failing pair reads like this:

@@ -5,8 +5,7 @@
 [theme]
 source = "custom"
 custom_palette = "kunstruk-papier"
-mode = "light"
-shell_mode = "light"  # yellowed paper surfaces, ink text
+mode = "light"  # default only: a mode chosen in Noctalia's settings wins, and the shell follows it
 
 # Construction 03, circle against square: the bar lies flat and square on the bottom edge; the dock hangs from
 # the top as a rounded arch that swells under the pointer. The angular form below, the round one above.

@@ -46,7 +46,7 @@ def rezip(src, name, edit=None, extra=None):
 skeleton = package.new(SANDBOX / "work" / "disco-inferno")
 assert package.check(skeleton) == [], package.check(skeleton)
 brume = package.pack(ROOT / "themes" / "brume", SANDBOX)
-assert brume.name == "brume-1.0.0.zip"
+assert brume.name == "brume-1.0.1.zip"
 with zipfile.ZipFile(brume) as z:
     assert all(n.startswith("brume/") for n in z.namelist()) and "brume/theme.toml" in z.namelist()
 
@@ -78,7 +78,7 @@ meta = package.import_zip(fog)
 assert meta["name"] == "Fog" and (LIBRARY / "fog" / "theme.toml").is_file()
 listed = {t["name"]: t["imported"] for t in installer.list_themes()}
 assert listed["Fog"] is True and listed["Brume"] is False
-assert package.existing("fog")["version"] == "1.0.0"
+assert package.existing("fog")["version"] == "1.0.1"
 package.import_zip(fog)  # same folder again: replaced, still one copy
 assert [t["name"] for t in installer.list_themes(LIBRARY)] == ["Fog"]
 

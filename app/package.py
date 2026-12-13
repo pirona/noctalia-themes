@@ -254,7 +254,7 @@ FRAGMENT = '''# SPDX-License-Identifier: GPL-3.0-or-later
 [theme]
 source = "custom"
 custom_palette = "{folder}"
-mode = "dark"
+mode = "dark"  # default only: a mode chosen in Noctalia's settings wins, and the shell follows it
 
 [wallpaper]
 transition = ["fade"]

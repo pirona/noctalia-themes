@@ -190,6 +190,7 @@ def _fragment(cap, cfg, folder):
     theme = frag.setdefault("theme", {})
     for k in THEME_SOURCE:
         theme.pop(k, None)
+    theme.pop("shell_mode", None)  # a pinned shell would ignore the mode chosen in Noctalia
     theme.update(source="custom", custom_palette=folder)
     for k in WALLPAPER_PLACE:
         frag.get("wallpaper", {}).pop(k, None)

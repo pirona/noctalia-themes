@@ -5,8 +5,7 @@
 [theme]
 source = "custom"
 custom_palette = "kunstruk"
-mode = "dark"
-shell_mode = "dark"
+mode = "dark"  # default only: a mode chosen in Noctalia's settings wins, and the shell follows it
 pure_black_dark = false  # keep the ink black, not pure black
 
 # Construction 01, the ground line: the bar lies on the bottom edge, a red rule under the plate; the dock is a

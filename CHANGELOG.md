@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/):
 MAJOR breaks a theme package or the app's files, MINOR adds themes or features, PATCH fixes.
 
+## [0.1.6] - 2026-12-13
+
+- Dark, light and auto modes now reach the bar and panels: the shipped themes no longer pin `shell_mode`, so it
+  follows the Theme Mode chosen in Noctalia's settings (which already won over the theme's `mode`, now only a
+  default). Themes bumped: Vaporwave, Kunstruk Papier, Brume 1.0.1, Kunstruk 1.0.2.
+- The app's Mode preference sets `mode` only; creating a theme from the desktop leaves `shell_mode` out.
+- README and packaging guide: how the mode is chosen; the `shell_mode` pitfall corrected.
+
 ## [0.1.5] - 2026-11-18
 
 - A theme that sets its own mode keeps it: the app's Mode preference no longer turns Kunstruk light system-wide

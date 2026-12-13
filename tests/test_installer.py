@@ -260,6 +260,7 @@ def test_preferences_fragment():
     bid = installer.apply(_modeless())
     opts = tomllib.loads(installer.OPTIONS.read_text())
     assert "vw-dialog" not in opts["desktop_widgets"]["widget_order"]
+    assert opts["theme"] == {"mode": "light"}  # no shell_mode: the shell follows the mode
     assert opts["desktop_widgets"]["widget"]["vw-clock"]["settings"]["format"] == "{:%H:%M:%S}"
     installer.STATE.write_text(installer.STATE.read_text().replace('mode = "light"', 'mode = "auto"', 1))
     assert "theme.mode" in installer.overridden_by_state()
@@ -279,6 +280,12 @@ def test_theme_mode_beats_preference():
     assert not installer.OPTIONS.exists() or "theme" not in tomllib.loads(installer.OPTIONS.read_text())
     installer.rollback(bid)
     options.save(dict(options.DEFAULTS))
+
+
+def test_bundled_themes_leave_shell_open():
+    """A pinned shell_mode would keep the bar dark or light whatever mode is chosen in Noctalia."""
+    for frag in ROOT.glob("themes/*/noctalia.toml"):
+        assert "shell_mode" not in tomllib.loads(frag.read_text()).get("theme", {}), frag
 
 
 def test_echoed_preference_is_not_a_user_change():
@@ -562,6 +569,7 @@ if __name__ == "__main__":
     test_refresh_keeps_user_changes()
     test_preferences_fragment()
     test_theme_mode_beats_preference()
+    test_bundled_themes_leave_shell_open()
     test_echoed_preference_is_not_a_user_change()
     test_excess_backups_spare_active()
     test_fonts_installed_and_removed()
