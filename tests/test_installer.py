@@ -527,8 +527,9 @@ def test_login_wallpaper_synced():
     calls, popen = [], installer.subprocess.Popen
 
     def record(cmd, **kw):  # greeter syncs are only recorded: no Polkit prompt in a test
-        if cmd[0] == "pkexec" or cmd[1:] == ["msg", "greeter-sync"]:
-            return calls.append(cmd)
+        if cmd[:2] == ["sh", "-c"]:
+            assert kw["start_new_session"]  # a live parent for pkexec, whatever happens to the app
+            return calls.append(cmd[4:])
         return popen(cmd, **kw)
     installer.subprocess.Popen = record
     installer.GREETER_STAGING = SANDBOX / "greeter-sync"

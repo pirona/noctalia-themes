@@ -27,6 +27,7 @@ from paths import (
     GLUE,
     INSTALLED,
     LIBRARY,
+    LOG,
     NOCTALIA_PLUGINS,
     OPTIONS,
     PALETTES,
@@ -393,8 +394,12 @@ def sync_greeter():
             log.warning("could not stage the login screen: %s", e)
             return
         cmd = ["pkexec", GREETER_HELPER, "--sync", str(GREETER_STAGING)]
-    try:  # don't wait: the helper may sit on a Polkit prompt
-        subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    # Don't wait (the helper may sit on a Polkit prompt), but keep a live parent: pkexec silently
+    # refuses to run once its parent has exited, e.g. the app closed or a CLI apply returned.
+    shell = '"$@" 2>>"$0" || { rc=$?; echo "$(date "+%F %T") WARNING greeter sync failed ($rc)" >>"$0"; }'
+    try:
+        subprocess.Popen(["sh", "-c", shell, str(LOG), *cmd], stdin=subprocess.DEVNULL,
+                         stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, start_new_session=True)
     except OSError:
         log.warning("could not start the greeter sync")
 
