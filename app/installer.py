@@ -545,7 +545,10 @@ def _install_plugins(fragment):
 
 
 def _services(plugin_dir):
-    return {s["id"] for s in tomllib.loads((plugin_dir / "plugin.toml").read_text()).get("service", [])}
+    try:
+        return {s["id"] for s in tomllib.loads((plugin_dir / "plugin.toml").read_text()).get("service", [])}
+    except (OSError, tomllib.TOMLDecodeError, KeyError, TypeError):
+        return set()  # a damaged manifest is overwritten by the copy anyway
 
 
 def _notify_restart():

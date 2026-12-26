@@ -419,7 +419,10 @@ def test_plugin_installed_and_enabled():
         toml = (dst / "plugin.toml").read_text()
         (dst / "plugin.toml").write_text(re.sub(r"\[\[service\]\][^[]*", "", toml))  # an older plugin, no service yet
         installer.refresh(INK)
-        assert "Restart Noctalia" in (fake / "notify.log").read_text()
+        assert "Noctalia" in (fake / "notify.log").read_text()  # translated when a catalog is built
+        (dst / "plugin.toml").write_text("id = [unfinished")  # damaged manifest: the copy repairs it
+        installer.refresh(INK)
+        assert sha(dst / "plugin.toml") == sha(ROOT / "plugins/theme-widgets/plugin.toml")
         installer.rollback(bid)
     finally:
         os.environ["PATH"] = ""
