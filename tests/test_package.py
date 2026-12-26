@@ -1,6 +1,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Run: python3 tests/test_package.py  (sandboxed in a temp dir, never touches the real session)"""
 import os
+import re
+import shutil
 import stat
 import sys
 import tempfile
@@ -130,6 +132,18 @@ assert not list(LIBRARY.parent.glob(".import-*")), "a staging folder was left be
 # The plugin shipped with the app is allowed.
 assert package.check_fragment('[desktop_widgets.widget.p]\ntype = "billisdead/theme-widgets:player"\n') == []
 assert package.check_fragment('[desktop_widgets.widget.p]\ndescription = "a quiet script-free note"\n') == []
+
+# A login wallpaper may sit in a level subfolder of wallpapers/, never outside it.
+sub = SANDBOX / "vaporwave"
+shutil.copytree(ROOT / "themes/vaporwave", sub)
+(sub / "wallpapers/dark").mkdir()
+(sub / "wallpapers/dark/b.webp").write_bytes((sub / "wallpapers/wall_elevator-sky.webp").read_bytes())
+meta = (sub / "theme.toml").read_text()
+for login, ok in (("dark/b.webp", True), ("../b.webp", False), ("/etc/b.webp", False), ("dark/missing.webp", False)):
+    (sub / "theme.toml").write_text(re.sub(r'login_wallpaper = "[^"]*"', f'login_wallpaper = "{login}"', meta))
+    errs = [e for e in package.check(sub, imported=False) if "login_wallpaper" in e]
+    want = [] if ok else [f"theme.toml: login_wallpaper '{login}' is not a file of wallpapers/"]
+    assert errs == want, (login, errs)
 
 package.remove("fog")
 assert installer.list_themes(LIBRARY) == []

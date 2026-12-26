@@ -11,7 +11,7 @@ import sys
 import time
 import tomllib
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import options
 import palette
@@ -270,7 +270,9 @@ def wallpapers(theme_dir):
     """Wallpapers of a theme, from its installed copy when there is one (stable path for Noctalia)."""
     installed = INSTALLED / Path(theme_dir).name / "wallpapers"
     folder = installed if installed.is_dir() else Path(theme_dir) / "wallpapers"
-    return sorted(p for p in folder.glob("*") if p.suffix.lower() in (".webp", ".png", ".jpg", ".jpeg", ".avif"))
+    # one level of subfolders: a theme may split its wallpapers by mode (light/, dark/)
+    found = [*folder.glob("*"), *folder.glob("*/*")]
+    return sorted(p for p in found if p.suffix.lower() in (".webp", ".png", ".jpg", ".jpeg", ".avif"))
 
 
 def set_wallpaper(path, output=None):
@@ -347,8 +349,11 @@ GREETER_DATA = "/var/lib/noctalia-greeter"  # where the helper copies the staged
 def login_wallpaper(theme_dir):
     """The wallpaper a theme declares for the login screen, or None."""
     name = tomllib.loads((Path(theme_dir) / "theme.toml").read_text()).get("login_wallpaper")
-    wall = Path(theme_dir) / "wallpapers" / Path(str(name)).name if name else None
-    return wall if wall and wall.is_file() else None
+    rel = PurePosixPath(str(name)) if name else None
+    if not rel or rel.is_absolute() or ".." in rel.parts:
+        return None
+    wall = Path(theme_dir) / "wallpapers" / rel
+    return wall if wall.is_file() else None
 
 
 def active_dir():

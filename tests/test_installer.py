@@ -555,6 +555,18 @@ def test_login_wallpaper_synced():
         os.environ["PATH"] = ""
 
 
+def test_wallpapers_in_subfolders():
+    d = SANDBOX / "levels"
+    for rel in ("wallpapers/light/a.webp", "wallpapers/dark/b.webp", "wallpapers/SOURCES.md"):
+        (d / rel).parent.mkdir(parents=True, exist_ok=True)
+        (d / rel).write_bytes(b"")
+    assert installer.wallpapers(d) == [d / "wallpapers/dark/b.webp", d / "wallpapers/light/a.webp"]
+    (d / "theme.toml").write_text('login_wallpaper = "dark/b.webp"\n')
+    assert installer.login_wallpaper(d) == d / "wallpapers/dark/b.webp"
+    (d / "theme.toml").write_text('login_wallpaper = "../levels/wallpapers/dark/b.webp"\n')
+    assert installer.login_wallpaper(d) is None
+
+
 if __name__ == "__main__":
     test_strip()
     test_apply_rollback_roundtrip()
@@ -583,4 +595,5 @@ if __name__ == "__main__":
     test_login_wallpaper_synced()
     test_glue_moves_group_together()
     test_private_dirs()
+    test_wallpapers_in_subfolders()
     print("OK", SANDBOX)
