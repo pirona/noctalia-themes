@@ -164,9 +164,10 @@ class Preferences(Adw.PreferencesDialog):
         shown = Adw.PreferencesGroup(title=_("Display"), description=_("Hiding a widget removes it from the desktop."))
         groups = (self.theme or {}).get("widget_groups") or {
             wid: [wid] for wid in self.fragment.get("desktop_widgets", {}).get("widget", {})}
-        hidden = set(self.opts["hidden_widgets"])
+        widgets = self.fragment.get("desktop_widgets", {}).get("widget", {})
         for label, ids in groups.items():
-            row = Adw.SwitchRow(title=label, active=not hidden & set(ids))
+            row = Adw.SwitchRow(title=label, active=not any(
+                options.is_hidden(i, widgets.get(i, {}), self.opts) for i in ids))
             row.connect("notify::active", self._on_visibility, ids)
             shown.add(row)
         page.add(shown)
@@ -201,8 +202,12 @@ class Preferences(Adw.PreferencesDialog):
         return page
 
     def _on_visibility(self, row, _pspec, ids):
-        hidden = set(self.opts["hidden_widgets"])
-        hidden = hidden - set(ids) if row.get_active() else hidden | set(ids)
+        hidden, shown = set(self.opts["hidden_widgets"]), set(self.opts["shown_widgets"])
+        if row.get_active():
+            hidden, shown = hidden - set(ids), shown | set(ids)
+        else:
+            hidden, shown = hidden | set(ids), shown - set(ids)
+        self._set("shown_widgets", sorted(shown))
         self._set("hidden_widgets", sorted(hidden))
 
     def _page_app(self):

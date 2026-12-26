@@ -21,7 +21,7 @@ PLAYER, CLOCK = "billisdead/theme-widgets:player", "billisdead/theme-widgets:clo
 DEFAULTS = {
     "transitions": None, "transition_duration": None, "fill_mode": None,
     "theme_mode": "theme",
-    "hidden_widgets": [],
+    "hidden_widgets": [], "shown_widgets": [],
     "clock_12h": None, "clock_seconds": None, "clock_color": None,
     "player_hide_when_idle": None,
     "max_backups": 10, "output": "", "confirm_apply": True,
@@ -40,6 +40,7 @@ VALID = {
     "fill_mode": lambda v: v is None or v in FILL_MODES,
     "theme_mode": lambda v: v in THEME_MODES,
     "hidden_widgets": lambda v: isinstance(v, list) and all(isinstance(x, str) for x in v),
+    "shown_widgets": lambda v: isinstance(v, list) and all(isinstance(x, str) for x in v),
     "clock_12h": _tri, "clock_seconds": _tri,
     "clock_color": lambda v: v is None or v in CLOCK_COLORS,
     "player_hide_when_idle": _tri,
@@ -86,6 +87,11 @@ def greeter_installed():
     return shutil.which("noctalia-greeter") is not None
 
 
+def is_hidden(wid, widget, opts):
+    """Hidden by the user, or shipped switched off by the theme (`enabled = false`) and not shown since."""
+    return wid in opts["hidden_widgets"] or (widget.get("enabled") is False and wid not in opts["shown_widgets"])
+
+
 def mode_override(fragment, opts):
     """The mode the preference imposes, or None: a theme that declares its own mode keeps it (dark stays dark)."""
     return None if opts["theme_mode"] == "theme" or "mode" in fragment.get("theme", {}) else opts["theme_mode"]
@@ -123,6 +129,8 @@ def overrides(fragment, opts, greeter=False, login=False):
             s["hide_when_no_media" if w["type"] == "media_player" else "hide_when_idle"] = opts["player_hide_when_idle"]
         if s:
             settings[wid] = {"settings": s}
+        if w.get("enabled") is False and not is_hidden(wid, w, opts):
+            settings.setdefault(wid, {})["enabled"] = True
     hidden = set(opts["hidden_widgets"])
     for wid in hidden & set(widgets):  # belt and braces: widget_order is authoritative, `enabled` is documented too
         settings.setdefault(wid, {})["enabled"] = False
@@ -197,4 +205,12 @@ if __name__ == "__main__":
     PATH.write_text('{"theme_mode": "Dark", "max_backups": "10", "clock_12h": true}')
     loaded = load()
     assert loaded["theme_mode"] == "theme" and loaded["max_backups"] == 10 and loaded["clock_12h"] is True
+    # A widget the theme ships switched off stays off until shown; hidden still wins.
+    off = {"desktop_widgets": {"widget_order": ["a", "w"], "widget": {"a": {"type": "label"},
+                                                                       "w": {"type": "weather", "enabled": False}}}}
+    assert overrides(off, DEFAULTS) == {} and is_hidden("w", off["desktop_widgets"]["widget"]["w"], DEFAULTS)
+    on = overrides(off, {**DEFAULTS, "shown_widgets": ["w"]})["desktop_widgets"]
+    assert on["widget"]["w"]["enabled"] is True and "widget_order" not in on
+    both = overrides(off, {**DEFAULTS, "shown_widgets": ["w"], "hidden_widgets": ["w"]})["desktop_widgets"]
+    assert both["widget"]["w"]["enabled"] is False and both["widget_order"] == ["a"]
     print("options OK")
