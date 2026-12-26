@@ -32,6 +32,7 @@ box_height = 72.0
 rotation = 0.0
 
 [desktop_widgets.widget.lm-exit.settings]
+background = false  # Noctalia's default backdrop would show around the drawn frame
 frame = "@THEME_DIR@/stickers/exit_frame"
 size = 30
 text = "EXIT"
@@ -48,6 +49,7 @@ box_height = 66.0
 rotation = 0.0
 
 [desktop_widgets.widget.lm-plate.settings]
+background = false  # Noctalia's default backdrop would show around the drawn frame
 frame = "@THEME_DIR@/stickers/plate_frame"
 size = 32
 font_family = "Overpass"
@@ -63,6 +65,7 @@ box_height = 141.0
 rotation = 0.0
 
 [desktop_widgets.widget.lm-clock.settings]
+background = false  # Noctalia's default backdrop would show around the drawn frame
 frame = "@THEME_DIR@/stickers/clock_frame"
 format = "{:%H:%M}"
 size = 44
@@ -134,12 +137,12 @@ rotation = 0.0
 [desktop_widgets.widget.lm-hum.settings]
 show_device = false
 fill_color = "primary"
-track_color = "surface_variant"
+track_color = "surface_container"
 background = false
 
 # Reception card, in the quiet lower right of every wallpaper.
 [desktop_widgets.widget.lm-welcome]
-type = "welcome"
+type = "label"
 output = "@OUTPUT@"
 cx = 1250.0
 cy = 560.0
@@ -148,10 +151,10 @@ box_height = 90.0
 rotation = 0.0
 
 [desktop_widgets.widget.lm-welcome.settings]
-greeting_text = "Welcome back. You have been here before."
-show_avatar = false
-show_name = false
+title = "Welcome back."
+description = "You have been here before."
 color = "on_surface"
+shadow = false
 background = false
 font_family = "Overpass"
 
@@ -177,10 +180,11 @@ output = "@OUTPUT@"
 cx = 1370.0
 cy = 700.0
 box_width = 300.0
-box_height = 55.0
+box_height = 95.0
 rotation = 0.0
 
 [desktop_widgets.widget.lm-player.settings]
+background = false  # Noctalia's default backdrop would show around the drawn frame
 frame = "@THEME_DIR@/stickers/speaker_frame"
 hide_when_idle = false
 font_family = "Overpass"

@@ -1,18 +1,18 @@
 {
   "scale": 2,
   "width": 600,
-  "height": 109,
+  "height": 189,
   "inset": [
     134,
     20,
     20,
-    16
+    18
   ],
   "bands": {
     "top": "top-21b0ee66.png",
-    "bottom": "bottom-989e2753.png",
-    "left": "left-05bd076c.png",
-    "right": "right-6c61b15e.png"
+    "bottom": "bottom-51eeec3d.png",
+    "left": "left-d2d35aad.png",
+    "right": "right-6d9963db.png"
   },
   "overlap": 2,
   "tol": 20,
