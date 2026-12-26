@@ -3,7 +3,7 @@
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/):
 MAJOR breaks a theme package or the app's files, MINOR adds themes or features, PATCH fixes.
 
-## [Unreleased]
+## [0.3.0] - 2026-12-26
 
 - New theme **Liminal**: Level 0 (yellow corridors) in light mode, the Poolrooms at night in dark mode; in auto mode
   the level changes at sunset. Found-photo wallpapers, Overpass font, every kind of desktop widget, some shipped off.
@@ -11,6 +11,8 @@ MAJOR breaks a theme package or the app's files, MINOR adds themes or features, 
   Noctalia does not do on a mode change), `:plate` (text per mode) and `:exit` widgets, clock `glitch` option.
 - Themes may split their wallpapers in `wallpapers/light/` and `wallpapers/dark/`, and ship widgets switched off
   (`enabled = false`, turned on from the app).
+- When a plugin update brings a new service, the app sends a desktop notification asking to restart Noctalia
+  (Noctalia starts it only at its next start).
 
 ## [0.2.1] - 2026-12-13
 
