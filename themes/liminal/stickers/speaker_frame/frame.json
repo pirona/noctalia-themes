@@ -1,0 +1,20 @@
+{
+  "scale": 2,
+  "width": 600,
+  "height": 109,
+  "inset": [
+    134,
+    20,
+    20,
+    16
+  ],
+  "bands": {
+    "top": "top-21b0ee66.png",
+    "bottom": "bottom-989e2753.png",
+    "left": "left-05bd076c.png",
+    "right": "right-6c61b15e.png"
+  },
+  "overlap": 2,
+  "tol": 20,
+  "fill": "#ddd4c5"
+}

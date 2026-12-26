@@ -28,7 +28,7 @@ output = "@OUTPUT@"
 cx = 410.0
 cy = 64.0
 box_width = 150.0
-box_height = 60.0
+box_height = 72.0
 rotation = 0.0
 
 [desktop_widgets.widget.lm-exit.settings]
@@ -44,7 +44,7 @@ output = "@OUTPUT@"
 cx = 1390.0
 cy = 70.0
 box_width = 230.0
-box_height = 70.0
+box_height = 66.0
 rotation = 0.0
 
 [desktop_widgets.widget.lm-plate.settings]
@@ -59,7 +59,7 @@ output = "@OUTPUT@"
 cx = 1390.0
 cy = 185.0
 box_width = 190.0
-box_height = 110.0
+box_height = 141.0
 rotation = 0.0
 
 [desktop_widgets.widget.lm-clock.settings]
@@ -161,8 +161,8 @@ type = "sticker"
 output = "@OUTPUT@"
 cx = 1080.0
 cy = 690.0
-box_width = 230.0
-box_height = 150.0
+box_width = 150.0
+box_height = 164.0
 rotation = 0.0
 
 [desktop_widgets.widget.lm-map.settings]
@@ -177,7 +177,7 @@ output = "@OUTPUT@"
 cx = 1370.0
 cy = 700.0
 box_width = 300.0
-box_height = 100.0
+box_height = 55.0
 rotation = 0.0
 
 [desktop_widgets.widget.lm-player.settings]
@@ -191,8 +191,8 @@ type = "sticker"
 output = "@OUTPUT@"
 cx = 180.0
 cy = 300.0
-box_width = 220.0
-box_height = 160.0
+box_width = 170.0
+box_height = 165.0
 rotation = 0.0
 enabled = false  # shipped off: the user turns it on in the app
 
