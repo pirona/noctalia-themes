@@ -1,17 +1,18 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 # Desktop widgets drawn with the active theme's frame, each a single widget so the editor moves it
-# as one piece: a player for any MPRIS source (through playerctl) and a clock.
+# as one piece: a player for any MPRIS source (through playerctl), a clock, a level plate and an exit sign.
+# The levels service keeps the Liminal theme's wallpaper in the folder of the current light/dark mode.
 
 id = "billisdead/theme-widgets"
 name = "Theme Widgets"
-version = "0.4.1"
+version = "0.5.0"
 plugin_api = 43
 author = "billisdead"
 license = "GPL-3.0-or-later"
 icon = "layout-dashboard"
-description = "Player and clock desktop widgets framed by the active theme's artwork."
+description = "Player, clock, level plate and exit sign desktop widgets framed by the active theme's artwork."
 dependencies = ["playerctl"]
-tags = ["desktop", "media", "clock"]
+tags = ["desktop", "media", "clock", "wallpaper"]
 
 [[desktop_widget]]
 id = "player"
@@ -110,3 +111,110 @@ entry = "clock.luau"
   default = 20
   min = 8
   max = 100
+
+  # About once every ten minutes, the next minute shows for one second
+  [[desktop_widget.setting]]
+  key = "glitch"
+  type = "bool"
+  label_key = "settings.glitch.label"
+  default = false
+
+[[desktop_widget]]
+id = "plate"
+entry = "plate.luau"
+
+  # Folder written by tools/slice_frame.py (bands + frame.json); empty = no frame
+  [[desktop_widget.setting]]
+  key = "frame"
+  type = "folder"
+  label_key = "settings.frame.label"
+  default = ""
+
+  # Interior colour when the frame leaves it transparent
+  [[desktop_widget.setting]]
+  key = "fill"
+  type = "color"
+  label_key = "settings.fill.label"
+  default = "surface"
+
+  # A palette role is replaced by black or white on a frame with a fixed interior colour
+  [[desktop_widget.setting]]
+  key = "color"
+  type = "color"
+  label_key = "settings.color.label"
+  default = "on_surface"
+
+  [[desktop_widget.setting]]
+  key = "font_family"
+  type = "string"
+  label_key = "settings.font_family.label"
+  default = ""
+
+  [[desktop_widget.setting]]
+  key = "size"
+  type = "int"
+  label_key = "settings.text_size.label"
+  default = 40
+  min = 8
+  max = 200
+
+  [[desktop_widget.setting]]
+  key = "light_text"
+  type = "string"
+  label_key = "settings.light_text.label"
+  default = "LEVEL 0"
+
+  [[desktop_widget.setting]]
+  key = "dark_text"
+  type = "string"
+  label_key = "settings.dark_text.label"
+  default = "LEVEL 37"
+
+[[desktop_widget]]
+id = "exit"
+entry = "exit.luau"
+
+  # Folder written by tools/slice_frame.py (bands + frame.json); empty = no frame
+  [[desktop_widget.setting]]
+  key = "frame"
+  type = "folder"
+  label_key = "settings.frame.label"
+  default = ""
+
+  # Interior colour when the frame leaves it transparent
+  [[desktop_widget.setting]]
+  key = "fill"
+  type = "color"
+  label_key = "settings.fill.label"
+  default = "surface"
+
+  # A palette role is replaced by black or white on a frame with a fixed interior colour
+  [[desktop_widget.setting]]
+  key = "color"
+  type = "color"
+  label_key = "settings.color.label"
+  default = "on_surface"
+
+  [[desktop_widget.setting]]
+  key = "font_family"
+  type = "string"
+  label_key = "settings.font_family.label"
+  default = ""
+
+  [[desktop_widget.setting]]
+  key = "size"
+  type = "int"
+  label_key = "settings.text_size.label"
+  default = 40
+  min = 8
+  max = 200
+
+  [[desktop_widget.setting]]
+  key = "text"
+  type = "string"
+  label_key = "settings.text.label"
+  default = "EXIT"
+
+[[service]]
+id = "levels"
+entry = "levels.luau"

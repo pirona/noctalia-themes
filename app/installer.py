@@ -11,7 +11,7 @@ import sys
 import time
 import tomllib
 from datetime import datetime
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 import options
 import palette
@@ -270,7 +270,9 @@ def wallpapers(theme_dir):
     """Wallpapers of a theme, from its installed copy when there is one (stable path for Noctalia)."""
     installed = INSTALLED / Path(theme_dir).name / "wallpapers"
     folder = installed if installed.is_dir() else Path(theme_dir) / "wallpapers"
-    return sorted(p for p in folder.glob("*") if p.suffix.lower() in (".webp", ".png", ".jpg", ".jpeg", ".avif"))
+    # one level of subfolders: a theme may split its wallpapers by mode (light/, dark/)
+    found = [*folder.glob("*"), *folder.glob("*/*")]
+    return sorted(p for p in found if p.suffix.lower() in (".webp", ".png", ".jpg", ".jpeg", ".avif"))
 
 
 def set_wallpaper(path, output=None):
@@ -326,9 +328,19 @@ def _remember_wallpaper(tdir):
         WALLS.write_text(json.dumps(_walls() | {tdir: shown}, indent=2))
 
 
+def _level_walls(walls):
+    """Only the wallpapers of the current mode's folder (light/, dark/) when the theme splits them that way."""
+    try:
+        mode = subprocess.run(["noctalia", "msg", "theme-mode-get"], capture_output=True, text=True,
+                              timeout=5).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return walls
+    return [w for w in walls if w.parent.name == mode] or walls
+
+
 def _show_theme_wallpaper(theme_dir):
-    """The wallpaper last shown with this theme, else its first one."""
-    walls = wallpapers(theme_dir)
+    """The wallpaper last shown with this theme, else its first one (of the current level, if it has levels)."""
+    walls = _level_walls(wallpapers(theme_dir))
     if not walls:
         return
     last = Path(_walls().get(theme_dir.name, ""))
@@ -347,8 +359,11 @@ GREETER_DATA = "/var/lib/noctalia-greeter"  # where the helper copies the staged
 def login_wallpaper(theme_dir):
     """The wallpaper a theme declares for the login screen, or None."""
     name = tomllib.loads((Path(theme_dir) / "theme.toml").read_text()).get("login_wallpaper")
-    wall = Path(theme_dir) / "wallpapers" / Path(str(name)).name if name else None
-    return wall if wall and wall.is_file() else None
+    rel = PurePosixPath(str(name)) if name else None
+    if not rel or rel.is_absolute() or ".." in rel.parts:
+        return None
+    wall = Path(theme_dir) / "wallpapers" / rel
+    return wall if wall.is_file() else None
 
 
 def active_dir():
@@ -523,7 +538,27 @@ def _install_plugins(fragment):
     for src, _pid in _plugins_used(fragment):
         dst = ensure_dir(NOCTALIA_PLUGINS) / src.name
         if not dst.is_symlink():  # a symlink is a developer checkout: keep it live
+            before = _services(dst) if (dst / "plugin.toml").exists() else None
             shutil.copytree(src, dst, dirs_exist_ok=True)
+            if before is not None and _services(dst) - before:
+                _notify_restart()
+
+
+def _services(plugin_dir):
+    try:
+        return {s["id"] for s in tomllib.loads((plugin_dir / "plugin.toml").read_text()).get("service", [])}
+    except (OSError, tomllib.TOMLDecodeError, KeyError, TypeError):
+        return set()  # a damaged manifest is overwritten by the copy anyway
+
+
+def _notify_restart():
+    """Noctalia starts a service added to an enabled plugin only at its next start: say so once, at the update."""
+    try:
+        subprocess.run(["notify-send", "-a", "Noctalia Themes", _("Restart Noctalia"),
+                        _("The theme's plugin was updated: restart Noctalia to start its new features.")],
+                       capture_output=True, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        log.info("plugin gained a service: restart Noctalia to start it")
 
 
 def _enable_plugins(fragment):

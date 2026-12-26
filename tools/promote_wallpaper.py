@@ -10,6 +10,7 @@ A comic-panel frame drawn by the model (light margin + border line) is trimmed o
 A theme with `ink = "black-and-white"` in theme.toml gets its wallpapers thresholded to pure ink and paper;
 `ink = "grain"` turns them grey with a fixed film grain, `ink = "pixel"` into fine grey pixel art (2 px pixels,
 ordered dither, 6 greys). `--ink <mode>` overrides the theme's for one promotion (e.g. a pixel variant of a wallpaper).
+`--sub light|dark` files the wallpaper in that subfolder of wallpapers/ (a theme whose wallpapers follow the mode).
 `publish_prompts = false` in theme.toml keeps the prompts out of SOURCES.md.
 """
 import json
@@ -120,9 +121,9 @@ def pixel(im, px=2, levels=6, lo=0x1C, hi=0xE6):
     return Image.frombytes("L", g.size, bytes(out)).resize((w, h), Image.NEAREST).convert("RGB")
 
 
-def promote(src, name, theme="vaporwave", ink=None):
-    if not re.fullmatch(r"[a-z0-9-]+", name) or not re.fullmatch(r"[a-z0-9-]+", theme):
-        raise SystemExit("name and theme must be lowercase [a-z0-9-]")  # both become paths
+def promote(src, name, theme="vaporwave", ink=None, sub=None):
+    if not all(re.fullmatch(r"[a-z0-9-]+", v) for v in (name, theme, sub or "x")):
+        raise SystemExit("name, theme and sub must be lowercase [a-z0-9-]")  # all become paths
     src = Path(src).expanduser()
     meta = json.loads(src.with_suffix(".json").read_text())
     repo_dir = ROOT / "themes" / theme / "wallpapers"
@@ -143,8 +144,9 @@ def promote(src, name, theme="vaporwave", ink=None):
     elif ink == "pixel":
         im = pixel(im)
 
-    repo_dir.mkdir(parents=True, exist_ok=True)
-    out = repo_dir / f"wall_{name}.webp"
+    rel = f"{sub}/wall_{name}.webp" if sub else f"wall_{name}.webp"
+    out = repo_dir / rel
+    out.parent.mkdir(parents=True, exist_ok=True)
     im.save(out, "WEBP", lossless=ink == "pixel", quality=92, method=6)  # lossy WebP smears a dither
 
     sources = repo_dir / "SOURCES.md"
@@ -152,23 +154,24 @@ def promote(src, name, theme="vaporwave", ink=None):
         f"# {theme} wallpapers — sources\n\nOriginal artwork generated locally with ComfyUI "
         "(workflow `tools/workflows/flux2_dev_wallpaper_api.json`, Flux.2 Dev fp8mixed, no LoRA, "
         "euler + Flux2Scheduler, FluxGuidance 2.0), then cropped to 1920×1080 and converted to WebP.\n")
-    text = re.sub(rf"\n## wall_{name}\.webp\n.*?(?=\n## |\Z)", "", text, flags=re.S)  # replace on re-run
-    text += (f"\n## wall_{name}.webp\n\n- seed: `{meta['seed']}` — steps: {meta['steps']} — generated size: "
+    text = re.sub(rf"\n## {re.escape(rel)}\n.*?(?=\n## |\Z)", "", text, flags=re.S)  # replace on re-run
+    text += (f"\n## {rel}\n\n- seed: `{meta['seed']}` — steps: {meta['steps']} — generated size: "
              f"{meta['size']} — ComfyUI {meta['comfyui']}\n- source render: `{src.name}`\n")
     # publish_prompts = false: the prompt names an artist whose name must not be published
     text += f"\n> {meta['prompt']}\n" if meta_theme.get("publish_prompts", True) else "- prompt: not published\n"
     sources.write_text(text)
 
-    user_dir.mkdir(parents=True, exist_ok=True)
-    shutil.copy2(out, user_dir / out.name)
-    print(f"{out.relative_to(ROOT)} ({out.stat().st_size // 1024} KiB) -> {user_dir / out.name}")
+    dest = user_dir / rel
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(out, dest)
+    print(f"{out.relative_to(ROOT)} ({out.stat().st_size // 1024} KiB) -> {dest}")
 
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    opts = {"--theme": "vaporwave", "--ink": None}
+    opts = {"--theme": "vaporwave", "--ink": None, "--sub": None}
     while args[:1] and args[0] in opts and len(args) > 1:
         opts[args[0]], args = args[1], args[2:]
     if len(args) != 2 or opts["--ink"] not in (None, "black-and-white", "grain", "pixel"):
         raise SystemExit(__doc__)
-    promote(args[0], args[1], opts["--theme"], opts["--ink"])
+    promote(args[0], args[1], opts["--theme"], opts["--ink"], opts["--sub"])

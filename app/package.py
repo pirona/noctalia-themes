@@ -90,7 +90,7 @@ def check(theme_dir, imported=True):
         if not str(meta.get(key, "")).strip():
             errors.append(f"theme.toml: missing '{key}'")
     login = meta.get("login_wallpaper")
-    if login is not None and not (str(login) == Path(str(login)).name and (d / "wallpapers" / str(login)).is_file()):
+    if login is not None and not installer.login_wallpaper(d):
         errors.append(f"theme.toml: login_wallpaper '{login}' is not a file of wallpapers/")
     try:
         installer.validate(d)

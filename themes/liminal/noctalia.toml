@@ -1,0 +1,275 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Noctalia config fragment, installed as ~/.config/noctalia/zz-theme.toml.
+# The THEME_DIR and OUTPUT placeholders, between @ signs, are filled in at install. Coordinates are logical (designed on 1536x864).
+
+[theme]
+source = "custom"
+custom_palette = "liminal"
+mode = "auto"  # default only: a mode chosen in Noctalia's settings wins; auto changes level at sunset
+
+# One folder per level. Noctalia never swaps the wallpaper on screen when the mode changes:
+# the levels service of billisdead/theme-widgets does it.
+[wallpaper]
+directory_light = "@THEME_DIR@/wallpapers/light"
+directory_dark = "@THEME_DIR@/wallpapers/dark"
+transition = ["fade"]  # slow, like the eye adjusting when the tubes go out
+transition_duration = 2600
+edge_smoothness = 0.3
+
+[desktop_widgets]
+enabled = true
+widget_order = ["lm-exit", "lm-plate", "lm-clock", "lm-gauges", "lm-humidity", "lm-voltage", "lm-hum", "lm-welcome", "lm-map", "lm-player", "lm-window", "lm-weather", "lm-calendar", "lm-ripples", "lm-flicker"]
+
+
+# Top left, near where the corridors vanish: the way out is always that far.
+[desktop_widgets.widget.lm-exit]
+type = "billisdead/theme-widgets:exit"
+output = "@OUTPUT@"
+cx = 410.0
+cy = 64.0
+box_width = 150.0
+box_height = 72.0
+rotation = 0.0
+
+[desktop_widgets.widget.lm-exit.settings]
+background = false  # Noctalia's default backdrop would show around the drawn frame
+frame = "@THEME_DIR@/stickers/exit_frame"
+size = 30
+text = "EXIT"
+font_family = "Overpass"
+
+# Top right, a wall plate: LEVEL 0 by day, LEVEL 37 at night.
+[desktop_widgets.widget.lm-plate]
+type = "billisdead/theme-widgets:plate"
+output = "@OUTPUT@"
+cx = 1390.0
+cy = 70.0
+box_width = 230.0
+box_height = 66.0
+rotation = 0.0
+
+[desktop_widgets.widget.lm-plate.settings]
+background = false  # Noctalia's default backdrop would show around the drawn frame
+frame = "@THEME_DIR@/stickers/plate_frame"
+size = 32
+font_family = "Overpass"
+
+# Under the plate, the facility clock; now and then it skips a minute.
+[desktop_widgets.widget.lm-clock]
+type = "billisdead/theme-widgets:clock"
+output = "@OUTPUT@"
+cx = 1390.0
+cy = 185.0
+box_width = 190.0
+box_height = 141.0
+rotation = 0.0
+
+[desktop_widgets.widget.lm-clock.settings]
+background = false  # Noctalia's default backdrop would show around the drawn frame
+frame = "@THEME_DIR@/stickers/clock_frame"
+format = "{:%H:%M}"
+size = 44
+glitch = true
+font_family = "Overpass"
+
+# Right column, the facility instruments: CPU and memory read as damp and tube voltage.
+[desktop_widgets.widget.lm-gauges]
+type = "label"
+output = "@OUTPUT@"
+cx = 1440.0
+cy = 290.0
+box_width = 190.0
+box_height = 40.0
+rotation = 0.0
+
+[desktop_widgets.widget.lm-gauges.settings]
+title = "HUMIDITY · VOLTAGE"
+description = ""
+color = "on_surface"
+shadow = false
+background = false
+font_family = "Overpass"
+
+[desktop_widgets.widget.lm-humidity]
+type = "sysmon"
+output = "@OUTPUT@"
+cx = 1400.0
+cy = 345.0
+box_width = 80.0
+box_height = 80.0
+rotation = 0.0
+
+[desktop_widgets.widget.lm-humidity.settings]
+display = "gauge"
+stat = "ram_pct"
+color = "secondary"
+show_label = true
+background = false
+font_family = "Overpass"
+
+[desktop_widgets.widget.lm-voltage]
+type = "sysmon"
+output = "@OUTPUT@"
+cx = 1480.0
+cy = 345.0
+box_width = 80.0
+box_height = 80.0
+rotation = 0.0
+
+[desktop_widgets.widget.lm-voltage.settings]
+display = "gauge"
+stat = "cpu_usage"
+color = "primary"
+show_label = true
+background = false
+font_family = "Overpass"
+
+# The hum level: the volume knob.
+[desktop_widgets.widget.lm-hum]
+type = "volume"
+output = "@OUTPUT@"
+cx = 1440.0
+cy = 440.0
+box_width = 190.0
+box_height = 56.0
+rotation = 0.0
+
+[desktop_widgets.widget.lm-hum.settings]
+show_device = false
+fill_color = "primary"
+track_color = "surface_container"
+background = false
+
+# Reception card, in the quiet lower right of every wallpaper.
+[desktop_widgets.widget.lm-welcome]
+type = "label"
+output = "@OUTPUT@"
+cx = 1250.0
+cy = 560.0
+box_width = 320.0
+box_height = 90.0
+rotation = 0.0
+
+[desktop_widgets.widget.lm-welcome.settings]
+title = "Welcome back."
+description = "You have been here before."
+color = "on_surface"
+shadow = false
+background = false
+font_family = "Overpass"
+
+# An evacuation map whose dot sits off the map.
+[desktop_widgets.widget.lm-map]
+type = "sticker"
+output = "@OUTPUT@"
+cx = 1080.0
+cy = 690.0
+box_width = 150.0
+box_height = 164.0
+rotation = 0.0
+
+[desktop_widgets.widget.lm-map.settings]
+image_path = "@THEME_DIR@/stickers/you-are-here.png"
+opacity = 1.0
+background = false
+
+# The ceiling speaker: elevator music, whatever plays.
+[desktop_widgets.widget.lm-player]
+type = "billisdead/theme-widgets:player"
+output = "@OUTPUT@"
+cx = 1370.0
+cy = 700.0
+box_width = 300.0
+box_height = 95.0
+rotation = 0.0
+
+[desktop_widgets.widget.lm-player.settings]
+background = false  # Noctalia's default backdrop would show around the drawn frame
+frame = "@THEME_DIR@/stickers/speaker_frame"
+hide_when_idle = false
+font_family = "Overpass"
+
+# Shipped off: a window with a weather report (needs Noctalia's weather service).
+[desktop_widgets.widget.lm-window]
+type = "sticker"
+output = "@OUTPUT@"
+cx = 180.0
+cy = 300.0
+box_width = 170.0
+box_height = 165.0
+rotation = 0.0
+enabled = false  # shipped off: the user turns it on in the app
+
+[desktop_widgets.widget.lm-window.settings]
+image_path = "@THEME_DIR@/stickers/outside-window.png"
+opacity = 1.0
+background = false
+
+[desktop_widgets.widget.lm-weather]
+type = "weather"
+output = "@OUTPUT@"
+cx = 180.0
+cy = 430.0
+box_width = 220.0
+box_height = 80.0
+rotation = 0.0
+enabled = false  # shipped off: the user turns it on in the app
+
+[desktop_widgets.widget.lm-weather.settings]
+show_forecast = false
+color = "on_surface"
+background = false
+font_family = "Overpass"
+
+# Shipped off: the attendance register (needs a calendar account).
+[desktop_widgets.widget.lm-calendar]
+type = "calendar"
+output = "@OUTPUT@"
+cx = 190.0
+cy = 620.0
+box_width = 300.0
+box_height = 220.0
+rotation = 0.0
+enabled = false  # shipped off: the user turns it on in the app
+
+[desktop_widgets.widget.lm-calendar.settings]
+show_events = true
+background = false
+font_family = "Overpass"
+
+# Shipped off: ripples on the water (the visualizer runs ahead of AirPlay outputs).
+[desktop_widgets.widget.lm-ripples]
+type = "fancy_audio_visualizer"
+output = "@OUTPUT@"
+cx = 760.0
+cy = 640.0
+box_width = 360.0
+box_height = 220.0
+rotation = 0.0
+enabled = false  # shipped off: the user turns it on in the app
+
+[desktop_widgets.widget.lm-ripples.settings]
+visualization_mode = "rings"
+fade_when_idle = true
+primary_color = "secondary"
+secondary_color = "primary"
+background = false
+
+# Shipped off: a fluorescent tube flickering to the music.
+[desktop_widgets.widget.lm-flicker]
+type = "audio_visualizer"
+output = "@OUTPUT@"
+cx = 768.0
+cy = 24.0
+box_width = 600.0
+box_height = 30.0
+rotation = 0.0
+enabled = false  # shipped off: the user turns it on in the app
+
+[desktop_widgets.widget.lm-flicker.settings]
+bands = 32
+mirrored = true
+show_when_idle = false
+color_1 = "primary"
+color_2 = "on_surface"
+background = false

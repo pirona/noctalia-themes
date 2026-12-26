@@ -26,10 +26,27 @@
     },
     "date_size": {
       "label": "Date size"
+    },
+    "glitch": {
+      "label": "Skip a minute now and then"
+    },
+    "text_size": {
+      "label": "Text size"
+    },
+    "light_text": {
+      "label": "Text in light mode"
+    },
+    "dark_text": {
+      "label": "Text in dark mode"
+    },
+    "text": {
+      "label": "Text"
     }
   },
   "ui": {
     "nothing": "Nothing playing",
-    "no_playerctl": "playerctl is not installed"
+    "no_playerctl": "playerctl is not installed",
+    "exit_title": "Exit",
+    "exit_body": "No exit found."
   }
 }

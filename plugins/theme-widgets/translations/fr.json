@@ -26,10 +26,27 @@
     },
     "date_size": {
       "label": "Taille de la date"
+    },
+    "glitch": {
+      "label": "Sauter une minute de temps en temps"
+    },
+    "text_size": {
+      "label": "Taille du texte"
+    },
+    "light_text": {
+      "label": "Texte en mode clair"
+    },
+    "dark_text": {
+      "label": "Texte en mode sombre"
+    },
+    "text": {
+      "label": "Texte"
     }
   },
   "ui": {
     "nothing": "Rien en lecture",
-    "no_playerctl": "playerctl n'est pas installé"
+    "no_playerctl": "playerctl n'est pas installé",
+    "exit_title": "Sortie",
+    "exit_body": "Aucune sortie trouvée."
   }
 }

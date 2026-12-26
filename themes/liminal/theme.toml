@@ -1,0 +1,43 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+name = "Liminal"
+description = "You noclipped out of your desktop. By day, Level 0: endless yellow corridors, damp carpet, the hum of the tubes. At night the lights go out and you fall into the Poolrooms. Light mode is one level, dark mode the other; in auto mode the level changes at sunset (set auto up in Noctalia). Facility signage that never helps. Original artwork."
+author = "billisdead"
+version = "1.0.0"
+license = "GPL-3.0-or-later"
+format = 1
+palette = "liminal"
+preview = "preview.webp"
+login_wallpaper = "dark/wall_flooded-corridor.webp"  # shown on the Noctalia Greeter login screen
+publish_prompts = true
+
+# Labels for the app's show/hide switches.
+[widget_groups]
+"Level plate" = ["lm-plate"]
+"Wall clock" = ["lm-clock"]
+"Exit sign" = ["lm-exit"]
+"Ceiling speaker" = ["lm-player"]
+"You are here" = ["lm-map"]
+"Reception card" = ["lm-welcome"]
+"Gauges" = ["lm-gauges", "lm-humidity", "lm-voltage"]
+"Hum level" = ["lm-hum"]
+"Outside (weather)" = ["lm-window", "lm-weather"]
+"Attendance register (calendar)" = ["lm-calendar"]
+"Ripples (audio)" = ["lm-ripples"]
+"Tube flicker (audio)" = ["lm-flicker"]
+
+[locale.fr]
+description = "Vous avez traversé le sol de votre bureau. Le jour, Niveau 0 : couloirs jaunes sans fin, moquette humide, bourdonnement des néons. La nuit, les lumières s'éteignent et vous tombez dans les Poolrooms. Le mode clair est un niveau, le mode sombre l'autre ; en mode auto, on change de niveau au coucher du soleil (à régler dans Noctalia). Une signalétique qui n'aide jamais. Créations originales."
+
+[locale.fr.widget_groups]
+"Level plate" = "Plaque de niveau"
+"Wall clock" = "Horloge murale"
+"Exit sign" = "Panneau sortie"
+"Ceiling speaker" = "Haut-parleur du plafond"
+"You are here" = "Vous êtes ici"
+"Reception card" = "Carte d'accueil"
+"Gauges" = "Jauges"
+"Hum level" = "Niveau du bourdonnement"
+"Outside (weather)" = "Dehors (météo)"
+"Attendance register (calendar)" = "Registre des présences (agenda)"
+"Ripples (audio)" = "Ondes (audio)"
+"Tube flicker (audio)" = "Néon qui grésille (audio)"

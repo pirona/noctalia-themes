@@ -2,6 +2,7 @@
 """Run: python3 tests/test_installer.py  (sandboxed in a temp dir, never touches the real session)"""
 import hashlib
 import os
+import re
 import shutil
 import stat
 import sys
@@ -338,6 +339,8 @@ if args[0] == "wallpaper-get":
     print(json.loads(db.read_text()) if db.exists() else "")
 elif args[0] == "wallpaper-set":
     db.write_text(json.dumps(args[-1]))
+elif args[0] == "theme-mode-get" and db.with_name("mode").exists():
+    print(db.with_name("mode").read_text())
 """
 
 
@@ -410,6 +413,16 @@ def test_plugin_installed_and_enabled():
         # enabling makes Noctalia save its settings from memory: only once it has reloaded what we wrote
         assert calls[-2:] == ["config-reload", "plugins enable billisdead/theme-widgets"]
         assert not any("disable" in c for c in calls)
+        assert not (fake / "notify.log").exists()  # same services: nothing to restart
+        (fake / "notify-send").write_text(f"#!/bin/sh\necho \"$@\" >> {fake}/notify.log\n")
+        (fake / "notify-send").chmod(0o755)
+        toml = (dst / "plugin.toml").read_text()
+        (dst / "plugin.toml").write_text(re.sub(r"\[\[service\]\][^[]*", "", toml))  # an older plugin, no service yet
+        installer.refresh(INK)
+        assert "Noctalia" in (fake / "notify.log").read_text()  # translated when a catalog is built
+        (dst / "plugin.toml").write_text("id = [unfinished")  # damaged manifest: the copy repairs it
+        installer.refresh(INK)
+        assert sha(dst / "plugin.toml") == sha(ROOT / "plugins/theme-widgets/plugin.toml")
         installer.rollback(bid)
     finally:
         os.environ["PATH"] = ""
@@ -555,6 +568,34 @@ def test_login_wallpaper_synced():
         os.environ["PATH"] = ""
 
 
+def test_wallpapers_in_subfolders():
+    d = SANDBOX / "levels"
+    for rel in ("wallpapers/light/a.webp", "wallpapers/dark/b.webp", "wallpapers/SOURCES.md"):
+        (d / rel).parent.mkdir(parents=True, exist_ok=True)
+        (d / rel).write_bytes(b"")
+    assert installer.wallpapers(d) == [d / "wallpapers/dark/b.webp", d / "wallpapers/light/a.webp"]
+    (d / "theme.toml").write_text('login_wallpaper = "dark/b.webp"\n')
+    assert installer.login_wallpaper(d) == d / "wallpapers/dark/b.webp"
+    (d / "theme.toml").write_text('login_wallpaper = "../levels/wallpapers/dark/b.webp"\n')
+    assert installer.login_wallpaper(d) is None
+
+
+def test_wallpaper_of_current_level():
+    fake = SANDBOX / "bin-level"
+    fake.mkdir(exist_ok=True)
+    (fake / "noctalia").write_text(FAKE_NOCTALIA)
+    (fake / "noctalia").chmod(0o755)
+    os.environ["PATH"] = str(fake)
+    try:
+        walls = [SANDBOX / "w/dark/pool.webp", SANDBOX / "w/light/corridor.webp"]
+        assert installer._level_walls(walls) == walls  # mode unknown: all of them
+        (fake / "mode").write_text("light")
+        assert installer._level_walls(walls) == [walls[1]]  # light mode: Level 0 only, not the pool
+        assert installer._level_walls([SANDBOX / "w/flat.webp"]) == [SANDBOX / "w/flat.webp"]  # no levels
+    finally:
+        os.environ["PATH"] = ""
+
+
 if __name__ == "__main__":
     test_strip()
     test_apply_rollback_roundtrip()
@@ -583,4 +624,6 @@ if __name__ == "__main__":
     test_login_wallpaper_synced()
     test_glue_moves_group_together()
     test_private_dirs()
+    test_wallpapers_in_subfolders()
+    test_wallpaper_of_current_level()
     print("OK", SANDBOX)

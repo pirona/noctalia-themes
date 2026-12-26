@@ -18,6 +18,7 @@ local render -- defined below; the style calls it back once the theme font is lo
 local st = frame.style(function() render() end)
 
 local track = { player = "", status = "", artist = "", title = "", art = "" }
+local shownDark = nil
 local noPlayerctl = not noctalia.commandExists("playerctl") -- say so instead of "nothing playing" forever
 local cover = nil -- cached cover path, nil while none
 
@@ -58,7 +59,14 @@ function render()
     desktopWidget.render(ui.column({}, {}))
     return
   end
+  shownDark = noctalia.isDarkMode()
+  frame.refresh(st) -- the mode may have changed: keep the text readable on a fixed-colour frame
   desktopWidget.render(frame.wrap(st, function(w, h) return content(w or 320, h or 112) end))
+end
+
+-- No event on a mode change, and a paused track sends none either: poll it.
+function update()
+  if noctalia.isDarkMode() ~= shownDark then render() end
 end
 
 -- Cached copy named after the track: the image loader caches by path.
@@ -116,6 +124,7 @@ local function onLine(line)
   if track.art ~= prevArt or track.title ~= prevTitle then resolveCover() else render() end
 end
 
+noctalia.setUpdateInterval(1000)
 if not noPlayerctl then
   noPlayerctl = not noctalia.runStream("playerctl --follow metadata --format '" .. FORMAT .. "'", onLine)
 end
