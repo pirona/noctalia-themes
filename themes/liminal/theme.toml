@@ -7,6 +7,7 @@ license = "GPL-3.0-or-later"
 format = 1
 palette = "liminal"
 preview = "preview.webp"
+login_wallpaper = "dark/wall_flooded-corridor.webp"  # shown on the Noctalia Greeter login screen
 publish_prompts = true
 
 # Labels for the app's show/hide switches.
