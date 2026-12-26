@@ -58,6 +58,7 @@ function render()
     desktopWidget.render(ui.column({}, {}))
     return
   end
+  frame.refresh(st) -- the mode may have changed: keep the text readable on a fixed-colour frame
   desktopWidget.render(frame.wrap(st, function(w, h) return content(w or 320, h or 112) end))
 end
 

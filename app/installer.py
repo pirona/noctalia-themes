@@ -328,9 +328,19 @@ def _remember_wallpaper(tdir):
         WALLS.write_text(json.dumps(_walls() | {tdir: shown}, indent=2))
 
 
+def _level_walls(walls):
+    """Only the wallpapers of the current mode's folder (light/, dark/) when the theme splits them that way."""
+    try:
+        mode = subprocess.run(["noctalia", "msg", "theme-mode-get"], capture_output=True, text=True,
+                              timeout=5).stdout.strip()
+    except (OSError, subprocess.SubprocessError):
+        return walls
+    return [w for w in walls if w.parent.name == mode] or walls
+
+
 def _show_theme_wallpaper(theme_dir):
-    """The wallpaper last shown with this theme, else its first one."""
-    walls = wallpapers(theme_dir)
+    """The wallpaper last shown with this theme, else its first one (of the current level, if it has levels)."""
+    walls = _level_walls(wallpapers(theme_dir))
     if not walls:
         return
     last = Path(_walls().get(theme_dir.name, ""))

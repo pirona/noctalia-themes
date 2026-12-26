@@ -338,6 +338,8 @@ if args[0] == "wallpaper-get":
     print(json.loads(db.read_text()) if db.exists() else "")
 elif args[0] == "wallpaper-set":
     db.write_text(json.dumps(args[-1]))
+elif args[0] == "theme-mode-get" and db.with_name("mode").exists():
+    print(db.with_name("mode").read_text())
 """
 
 
@@ -567,6 +569,22 @@ def test_wallpapers_in_subfolders():
     assert installer.login_wallpaper(d) is None
 
 
+def test_wallpaper_of_current_level():
+    fake = SANDBOX / "bin-level"
+    fake.mkdir(exist_ok=True)
+    (fake / "noctalia").write_text(FAKE_NOCTALIA)
+    (fake / "noctalia").chmod(0o755)
+    os.environ["PATH"] = str(fake)
+    try:
+        walls = [SANDBOX / "w/dark/pool.webp", SANDBOX / "w/light/corridor.webp"]
+        assert installer._level_walls(walls) == walls  # mode unknown: all of them
+        (fake / "mode").write_text("light")
+        assert installer._level_walls(walls) == [walls[1]]  # light mode: Level 0 only, not the pool
+        assert installer._level_walls([SANDBOX / "w/flat.webp"]) == [SANDBOX / "w/flat.webp"]  # no levels
+    finally:
+        os.environ["PATH"] = ""
+
+
 if __name__ == "__main__":
     test_strip()
     test_apply_rollback_roundtrip()
@@ -596,4 +614,5 @@ if __name__ == "__main__":
     test_glue_moves_group_together()
     test_private_dirs()
     test_wallpapers_in_subfolders()
+    test_wallpaper_of_current_level()
     print("OK", SANDBOX)

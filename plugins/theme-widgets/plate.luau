@@ -11,6 +11,7 @@ local shownDark = nil
 
 function render()
   shownDark = noctalia.isDarkMode()
+  frame.refresh(st) -- the mode may have changed: keep the text readable on a fixed-colour frame
   desktopWidget.render(frame.wrap(st, function(w, h)
     return ui.column({ gap = 0, fill = st.frame and st.fill or nil, width = w, height = h,
       align = "center", justify = "center", padding = st.frame and 0 or 8 },

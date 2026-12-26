@@ -25,7 +25,8 @@ function render(skip)
     time = string.gsub(time, ":(%d%d)", function(m) return string.format(":%02d", (tonumber(m) + 1) % 60) end, 1)
   end
   local date = dateFmt ~= "" and noctalia.formatTime(dateFmt) or nil
-  shown = (date or "") .. "|" .. time
+  shown = (date or "") .. "|" .. time .. tostring(noctalia.isDarkMode()) -- a mode change redraws too
+  frame.refresh(st) -- the mode may have changed: keep the text readable on a fixed-colour frame
   desktopWidget.render(frame.wrap(st, function(w, h)
     local lines = {}
     if date then table.insert(lines, frame.label(st, date, dateSize)) end
@@ -39,7 +40,7 @@ end
 function update()
   if glitch and math.random(600) == 1 then return render(true) end -- about once every ten minutes
   local date = dateFmt ~= "" and noctalia.formatTime(dateFmt) or ""
-  if date .. "|" .. noctalia.formatTime(timeFmt) ~= shown then render() end
+  if date .. "|" .. noctalia.formatTime(timeFmt) .. tostring(noctalia.isDarkMode()) ~= shown then render() end
 end
 
 desktopWidget.setWantsSecondTicks(true)

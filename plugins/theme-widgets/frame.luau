@@ -19,9 +19,22 @@ local function contrast(a, b)
   return (math.max(la, lb) + 0.05) / (math.min(la, lb) + 0.05)
 end
 
+-- The drawing fixes the interior colour whatever the light/dark mode: a palette role may vanish on it.
+-- Call again after a mode change (the role's colour changes, the drawing does not).
+function M.refresh(st)
+  local role = st.role
+  if not st.fixedFill or string.sub(role, 1, 1) == "#" then
+    st.color = role
+    return
+  end
+  local hex = noctalia.getColor(role)
+  st.color = (hex and contrast(hex, st.fixedFill) >= 3) and role
+    or (luminance(st.fixedFill) < 0.18 and "#FFFFFF" or "#000000")
+end
+
 -- Reads frame / fill / color / font_family. onFont is called once the theme font is loaded.
 function M.style(onFont)
-  local st = { fill = noctalia.getConfig("fill"), color = noctalia.getConfig("color") }
+  local st = { fill = noctalia.getConfig("fill"), color = noctalia.getConfig("color"), role = noctalia.getConfig("color") }
   local font = noctalia.getConfig("font_family")
   font = font ~= "" and font or nil
 
@@ -40,13 +53,8 @@ function M.style(onFont)
     st.frame = f
     if m.fill then
       st.fill = m.fill
-      -- The drawing fixes the interior colour whatever the light/dark mode: a palette role may vanish on it.
-      if string.sub(st.color, 1, 1) ~= "#" then
-        local hex = noctalia.getColor(st.color)
-        if not hex or contrast(hex, m.fill) < 3 then
-          st.color = luminance(m.fill) < 0.18 and "#FFFFFF" or "#000000"
-        end
-      end
+      st.fixedFill = m.fill
+      M.refresh(st)
     end
   end
 
