@@ -1,0 +1,6 @@
+plate 1536x480
+clock 1344x768
+exit 1280x512
+speaker 1536x512
+you-are-here 1216x768
+outside-window 1152x832
