@@ -127,3 +127,10 @@ Original artwork generated locally with ComfyUI (workflow `tools/workflows/flux2
 - source render: `dark-06-mall-pool_s20261228_00001_.png`
 
 > A soft analog night photograph, slightly underexposed, of the atrium of a shopping mall closed for good, all lights off. The floor is replaced by one long still swimming pool of turquoise tiles glowing from below. Every shopfront along the pool is hidden behind plain dark roll-down shutters, smooth and blank. The whole mall is deserted and silent. The only light comes from below the water, casting soft rippling reflections on the shutters and the ceiling. The lower right quarter of the frame is a quiet stretch of still water and plain tiles. Wide composition, the scene fills the whole frame edge to edge. Shot on old consumer film, gentle film grain, faint colour shift, mild lens softness, calm and uncanny mood.
+
+## dark/wall_mall-pool-dark.webp
+
+- seed: `20261231` — steps: 24 — generated size: 1920x1088 — ComfyUI 0.46.3
+- source render: `dark-06-mall-pool_s20261231_00001_.png`
+
+> A soft analog night photograph, slightly underexposed, of the atrium of a shopping mall closed for good at night, every light switched off, the far end of the atrium sinking into pitch black darkness. The floor is replaced by one long still swimming pool of turquoise tiles glowing from below. Every shopfront along the pool is hidden behind plain dark roll-down shutters, smooth and blank. The whole mall is deserted and silent. The only light in the whole building comes from below the water, casting soft rippling reflections on the shutters and the ceiling. The lower right quarter of the frame is a quiet stretch of still water and plain tiles. Wide composition, the scene fills the whole frame edge to edge. Shot on old consumer film, gentle film grain, faint colour shift, mild lens softness, calm and uncanny mood.
