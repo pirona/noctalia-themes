@@ -60,7 +60,7 @@ labels without any of that fiction's text. Wallpapers: Flux.2 renders from origi
 | `sticker` | "YOU ARE HERE" evacuation map whose dot is off the map | on | |
 | `:exit` (new plugin widget) | green **EXIT** sign | on | click (`ui` node `onClick`) → `noctalia.notify` "No exit found." A native `button` is ruled out: themes may not carry a `command` key (docs/THEMES.md) |
 | `:player` (plugin) | ceiling speaker, "elevator music" | on | existing plugin widget, new frame |
-| `welcome` | reception desk card "Welcome back, \<name\>. You have been here before." | on | avatar off |
+| `label` (was `welcome`, absent from Noctalia 5.8) | reception desk card "Welcome back. / You have been here before." | on | no name: a label cannot read it |
 | `sysmon` | "Humidity" / "Tube voltage" gauges = CPU / RAM | on | gauge display |
 | `volume` | "Hum level" knob | on | |
 | `weather` | "Outside: unknown" window sticker + weather widget | **off** | needs `[weather] enabled`; the theme does not turn services on |
