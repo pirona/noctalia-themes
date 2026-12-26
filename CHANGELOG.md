@@ -3,6 +3,15 @@
 All notable changes to this project are documented here. Versions follow [Semantic Versioning](https://semver.org/):
 MAJOR breaks a theme package or the app's files, MINOR adds themes or features, PATCH fixes.
 
+## [Unreleased]
+
+- New theme **Liminal**: Level 0 (yellow corridors) in light mode, the Poolrooms at night in dark mode; in auto mode
+  the level changes at sunset. Found-photo wallpapers, Overpass font, every kind of desktop widget, some shipped off.
+- Plugin `theme-widgets` 0.5.0: `levels` service (keeps a theme's wallpaper in the folder of the current mode, which
+  Noctalia does not do on a mode change), `:plate` (text per mode) and `:exit` widgets, clock `glitch` option.
+- Themes may split their wallpapers in `wallpapers/light/` and `wallpapers/dark/`, and ship widgets switched off
+  (`enabled = false`, turned on from the app).
+
 ## [0.2.1] - 2026-12-13
 
 - Login screen: the greeter sync could be silently lost and leave the previous theme's login screen (seen with
