@@ -538,7 +538,24 @@ def _install_plugins(fragment):
     for src, _pid in _plugins_used(fragment):
         dst = ensure_dir(NOCTALIA_PLUGINS) / src.name
         if not dst.is_symlink():  # a symlink is a developer checkout: keep it live
+            before = _services(dst) if (dst / "plugin.toml").exists() else None
             shutil.copytree(src, dst, dirs_exist_ok=True)
+            if before is not None and _services(dst) - before:
+                _notify_restart()
+
+
+def _services(plugin_dir):
+    return {s["id"] for s in tomllib.loads((plugin_dir / "plugin.toml").read_text()).get("service", [])}
+
+
+def _notify_restart():
+    """Noctalia starts a service added to an enabled plugin only at its next start: say so once, at the update."""
+    try:
+        subprocess.run(["notify-send", "-a", "Noctalia Themes", _("Restart Noctalia"),
+                        _("The theme's plugin was updated: restart Noctalia to start its new features.")],
+                       capture_output=True, timeout=5)
+    except (OSError, subprocess.TimeoutExpired):
+        log.info("plugin gained a service: restart Noctalia to start it")
 
 
 def _enable_plugins(fragment):

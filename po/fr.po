@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: noctalia-themes\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-15 09:15+0100\n"
+"POT-Creation-Date: 2026-12-26 11:02+0100\n"
 "PO-Revision-Date: 2026-10-28 09:00+0100\n"
 "Last-Translator: billisdead\n"
 "Language-Team: French\n"
@@ -38,65 +38,73 @@ msgstr "Ta palette ({name}) ne passe pas les contrôles de l’appli ({errors}) 
 msgid "The wallpaper on screen could not be copied (missing, or not WebP, PNG or JPEG)."
 msgstr "Le fond affiché n’a pas pu être copié (absent, ou ni WebP, ni PNG, ni JPEG)."
 
-#: app/capture.py:197
+#: app/capture.py:198
 msgid "Your pinned dock apps stay yours: not part of the theme."
 msgstr "Les applis épinglées au dock restent les tiennes : elles ne font pas partie du thème."
 
-#: app/capture.py:200
+#: app/capture.py:201
 msgid "The bar's widget layout is left out (widgets are set up outside the theme); its looks (size, font, colors) come along."
 msgstr "La disposition des widgets de la barre est laissée de côté (ils se règlent hors du thème) ; son apparence (taille, police, couleurs) suit."
 
-#: app/capture.py:208
+#: app/capture.py:209
 #, python-brace-format
 msgid "Widget {id} ({type}) comes from a third-party plugin: left out."
 msgstr "Le widget {id} ({type}) vient d’un plugin tiers : laissé de côté."
 
-#: app/capture.py:220
+#: app/capture.py:221
 msgid "Give the theme a name."
 msgstr "Donne un nom au thème."
 
-#: app/capture.py:222
+#: app/capture.py:223
 #, python-brace-format
 msgid "A theme already uses the folder “{folder}”: choose another name."
 msgstr "Un thème utilise déjà le dossier « {folder} » : choisis un autre nom."
 
-#: app/capture.py:236
+#: app/capture.py:237
 #, python-brace-format
 msgid "Captured from {author}'s desktop on {day}."
 msgstr "Capturé depuis le bureau de {author} le {day}."
 
-#: app/installer.py:161
+#: app/installer.py:162
 msgid "No screen found (neither niri nor wlr-randr answered). Set NOCTALIA_THEMES_OUTPUT, e.g. eDP-1."
 msgstr "Aucun écran détecté (ni niri ni wlr-randr). Définis NOCTALIA_THEMES_OUTPUT, ex. eDP-1."
 
-#: app/installer.py:175
+#: app/installer.py:176
 msgid "(unreadable configuration: cannot check what would be lost)"
 msgstr "(configuration illisible : impossible de vérifier ce qui serait perdu)"
 
-#: app/installer.py:447
+#: app/installer.py:467
 msgid "This backup is the only way back from the active theme: remove the theme first."
 msgstr "Cette sauvegarde est le seul retour possible pour le thème actif : retire le thème d'abord."
 
-#: app/installer.py:558
+#: app/installer.py:554
+msgid "Restart Noctalia"
+msgstr "Redémarre Noctalia"
+
+#: app/installer.py:555
+msgid "The theme's plugin was updated: restart Noctalia to start its new features."
+msgstr "Le plugin du thème a été mis à jour : redémarre Noctalia pour lancer ses nouveautés."
+
+#: app/installer.py:595
 #, python-brace-format
 msgid "“{name}” is not the active theme: use apply."
 msgstr "« {name} » n'est pas le thème actif : utilise apply."
 
-#: app/installer.py:592
+#: app/installer.py:629
 #, python-brace-format
 msgid "Before “{name}”"
 msgstr "Avant « {name} »"
 
-#: app/installer.py:742
+#: app/installer.py:779
 msgid "Close Noctalia's widget editor, then try again."
 msgstr "Ferme l’éditeur de widgets de Noctalia, puis réessaie."
 
-#: app/installer.py:871
+#: app/installer.py:908
 #, python-brace-format
 msgid "My setup, with “{name}”"
 msgstr "Mon setup, avec « {name} »"
 
-#: app/installer.py:872
+#: app/installer.py:909
 msgid "My setup, without a theme"
 msgstr "Mon setup, sans thème"
 
@@ -348,234 +356,234 @@ msgstr "Affichage"
 msgid "Hiding a widget removes it from the desktop."
 msgstr "Masquer un widget le retire du bureau."
 
-#: app/preferences.py:174
+#: app/preferences.py:175
 msgid "Appearance"
 msgstr "Apparence"
 
-#: app/preferences.py:176 app/preferences.py:345
+#: app/preferences.py:177 app/preferences.py:350
 msgid "Mode"
 msgstr "Mode"
 
-#: app/preferences.py:177
+#: app/preferences.py:178
 msgid "For themes that do not set their own"
 msgstr "Pour les thèmes qui ne fixent pas le leur"
 
-#: app/preferences.py:182
+#: app/preferences.py:183
 msgid "Clock"
 msgstr "Horloge"
 
-#: app/preferences.py:183
+#: app/preferences.py:184
 msgid "12-hour format"
 msgstr "Format 12 heures"
 
-#: app/preferences.py:183
+#: app/preferences.py:184
 msgid "Show seconds"
 msgstr "Afficher les secondes"
 
-#: app/preferences.py:188
+#: app/preferences.py:189
 msgid "Color"
 msgstr "Couleur"
 
-#: app/preferences.py:194
+#: app/preferences.py:195
 msgid "Media player"
 msgstr "Lecteur média"
 
-#: app/preferences.py:195
+#: app/preferences.py:196
 msgid "Title, artist and cover of what is playing."
 msgstr "Titre, artiste et pochette de la musique en cours."
 
-#: app/preferences.py:196
+#: app/preferences.py:197
 msgid "Hide when nothing plays"
 msgstr "Masquer quand rien ne joue"
 
-#: app/preferences.py:209
+#: app/preferences.py:214
 msgid "App"
 msgstr "Appli"
 
-#: app/preferences.py:211
+#: app/preferences.py:216
 msgid "Behavior"
 msgstr "Comportement"
 
-#: app/preferences.py:212
+#: app/preferences.py:217
 msgid "Ask before applying"
 msgstr "Demander confirmation avant d'appliquer"
 
-#: app/preferences.py:213
+#: app/preferences.py:218
 msgid "The “Undo” toast is offered either way"
 msgstr "Le toast « Annuler » reste proposé dans tous les cas"
 
-#: app/preferences.py:220 app/preferences.py:349
+#: app/preferences.py:225 app/preferences.py:354
 msgid "Login screen"
 msgstr "Écran de connexion"
 
-#: app/preferences.py:221
+#: app/preferences.py:226
 msgid "Follow the theme"
 msgstr "Suivre le thème"
 
-#: app/preferences.py:222
+#: app/preferences.py:227
 msgid "Noctalia copies the wallpaper, colors and font to Noctalia Greeter"
 msgstr "Noctalia recopie le fond, les couleurs et la police sur Noctalia Greeter"
 
-#: app/preferences.py:228
+#: app/preferences.py:233
 msgid "Screen"
 msgstr "Écran"
 
-#: app/preferences.py:228
+#: app/preferences.py:233
 msgid "Screen the theme's widgets are shown on."
 msgstr "Écran sur lequel les widgets du thème s'affichent."
 
-#: app/preferences.py:232
+#: app/preferences.py:237
 msgid "Target screen"
 msgstr "Écran cible"
 
-#: app/preferences.py:232
+#: app/preferences.py:237
 msgid "Automatic (focused screen)"
 msgstr "Automatique (écran actif)"
 
-#: app/preferences.py:239 app/window.py:370
+#: app/preferences.py:244 app/window.py:370
 msgid "Backups"
 msgstr "Sauvegardes"
 
-#: app/preferences.py:240
+#: app/preferences.py:245
 msgid "Nothing is deleted automatically. The active theme's backup is never deleted."
 msgstr "Rien n'est supprimé automatiquement. La sauvegarde du thème actif n'est jamais supprimée."
 
-#: app/preferences.py:242
+#: app/preferences.py:247
 msgid "Backups to keep"
 msgstr "Nombre de sauvegardes à conserver"
 
-#: app/preferences.py:246
+#: app/preferences.py:251
 msgid "Clean up"
 msgstr "Faire le ménage"
 
-#: app/preferences.py:263
+#: app/preferences.py:268
 #, python-brace-format
 msgid "{total} backup, {extra} over the limit"
 msgid_plural "{total} backups, {extra} over the limit"
 msgstr[0] "{total} sauvegarde, {extra} au-delà de la limite"
 msgstr[1] "{total} sauvegardes, {extra} au-delà de la limite"
 
-#: app/preferences.py:271
+#: app/preferences.py:276
 #, python-brace-format
 msgid "Delete the oldest backup?"
 msgid_plural "Delete the {n} oldest backups?"
 msgstr[0] "Supprimer la sauvegarde la plus ancienne ?"
 msgstr[1] "Supprimer les {n} sauvegardes les plus anciennes ?"
 
-#: app/preferences.py:273
+#: app/preferences.py:278
 msgid "They can no longer be restored. The active theme's backup is kept."
 msgstr "Elles ne pourront plus être restaurées. La sauvegarde du thème actif est conservée."
 
-#: app/preferences.py:274 app/window.py:324 app/window.py:396
+#: app/preferences.py:279 app/window.py:324 app/window.py:396
 msgid "Cancel"
 msgstr "Annuler"
 
-#: app/preferences.py:275 app/window.py:484
+#: app/preferences.py:280 app/window.py:484
 msgid "Delete"
 msgstr "Supprimer"
 
-#: app/preferences.py:287
+#: app/preferences.py:292
 #, python-brace-format
 msgid "{n} backup deleted"
 msgid_plural "{n} backups deleted"
 msgstr[0] "{n} sauvegarde supprimée"
 msgstr[1] "{n} sauvegardes supprimées"
 
-#: app/preferences.py:290
+#: app/preferences.py:295
 msgid "Diagnostic"
 msgstr "Diagnostic"
 
-#: app/preferences.py:292
+#: app/preferences.py:297
 msgid "State"
 msgstr "État"
 
-#: app/preferences.py:292
+#: app/preferences.py:297
 msgid "Computing…"
 msgstr "Calcul en cours…"
 
-#: app/preferences.py:298
+#: app/preferences.py:303
 msgid "Copy the diagnostic"
 msgstr "Copier le diagnostic"
 
-#: app/preferences.py:303
+#: app/preferences.py:308
 msgid "Log"
 msgstr "Journal"
 
-#: app/preferences.py:325
+#: app/preferences.py:330
 msgid "unavailable"
 msgstr "indisponible"
 
-#: app/preferences.py:329
+#: app/preferences.py:334
 msgid "Noctalia Greeter not installed"
 msgstr "Noctalia Greeter non installé"
 
-#: app/preferences.py:331
+#: app/preferences.py:336
 msgid "not synced"
 msgstr "non synchronisé"
 
-#: app/preferences.py:334
+#: app/preferences.py:339
 #, python-brace-format
 msgid "theme's login wallpaper: {name}"
 msgstr "fond de connexion du thème : {name}"
 
-#: app/preferences.py:334
+#: app/preferences.py:339
 msgid "follows the theme"
 msgstr "suit le thème"
 
-#: app/preferences.py:344
+#: app/preferences.py:349
 msgid "Active palette"
 msgstr "Palette active"
 
-#: app/preferences.py:346
+#: app/preferences.py:351
 msgid "Active theme"
 msgstr "Thème actif"
 
-#: app/preferences.py:346
+#: app/preferences.py:351
 #, python-brace-format
 msgid "{name} (backup {id})"
 msgstr "{name} (sauvegarde {id})"
 
-#: app/preferences.py:347
+#: app/preferences.py:352
 msgid "none"
 msgstr "aucun"
 
-#: app/preferences.py:348
+#: app/preferences.py:353
 msgid "Widgets screen"
 msgstr "Écran des widgets"
 
-#: app/preferences.py:350
+#: app/preferences.py:355
 msgid "Settings changed since apply"
 msgstr "Réglages modifiés depuis l'application"
 
-#: app/preferences.py:351
+#: app/preferences.py:356
 msgid "Preferences overridden by settings.toml"
 msgstr "Préférences écrasées par settings.toml"
 
-#: app/preferences.py:352
+#: app/preferences.py:357
 msgid "Noctalia config"
 msgstr "Config Noctalia"
 
-#: app/preferences.py:353
+#: app/preferences.py:358
 msgid "Noctalia state"
 msgstr "État Noctalia"
 
-#: app/preferences.py:354
+#: app/preferences.py:359
 msgid "App preferences"
 msgstr "Préférences de l'appli"
 
-#: app/preferences.py:355
+#: app/preferences.py:360
 msgid "Installed themes and backups"
 msgstr "Thèmes installés et sauvegardes"
 
-#: app/preferences.py:361
+#: app/preferences.py:366
 msgid "(empty)"
 msgstr "(vide)"
 
-#: app/preferences.py:363
+#: app/preferences.py:368
 msgid "(no log yet)"
 msgstr "(pas encore de journal)"
 
-#: app/preferences.py:368
+#: app/preferences.py:373
 msgid "Diagnostic copied"
 msgstr "Diagnostic copié"
 

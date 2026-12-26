@@ -2,6 +2,7 @@
 """Run: python3 tests/test_installer.py  (sandboxed in a temp dir, never touches the real session)"""
 import hashlib
 import os
+import re
 import shutil
 import stat
 import sys
@@ -412,6 +413,13 @@ def test_plugin_installed_and_enabled():
         # enabling makes Noctalia save its settings from memory: only once it has reloaded what we wrote
         assert calls[-2:] == ["config-reload", "plugins enable billisdead/theme-widgets"]
         assert not any("disable" in c for c in calls)
+        assert not (fake / "notify.log").exists()  # same services: nothing to restart
+        (fake / "notify-send").write_text(f"#!/bin/sh\necho \"$@\" >> {fake}/notify.log\n")
+        (fake / "notify-send").chmod(0o755)
+        toml = (dst / "plugin.toml").read_text()
+        (dst / "plugin.toml").write_text(re.sub(r"\[\[service\]\][^[]*", "", toml))  # an older plugin, no service yet
+        installer.refresh(INK)
+        assert "Restart Noctalia" in (fake / "notify.log").read_text()
         installer.rollback(bid)
     finally:
         os.environ["PATH"] = ""
